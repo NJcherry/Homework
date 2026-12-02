@@ -7,9 +7,10 @@ public class Task4 {
     public static void main(String[] args) {
         List<String> words = Arrays.asList("апельсин", "банан", "яблоко", "груша", "батон");
 
-        String result = String.valueOf(words.stream()
+        String result = words.stream()
                 .filter(s -> s.startsWith("б"))
-                .findFirst());
+                .findFirst()
+                .orElse("не найдено");
 
         System.out.println(result);
     }

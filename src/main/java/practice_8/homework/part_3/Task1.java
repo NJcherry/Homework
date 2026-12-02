@@ -11,7 +11,7 @@ public class Task1 {
 
         Integer result = numbers.stream()
                 .max(Comparator.naturalOrder())
-                .get();
+                .orElse(0);
 
         System.out.println(result);
     }

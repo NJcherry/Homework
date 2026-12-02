@@ -10,7 +10,7 @@ public class Task2 {
 
         Integer result = numbers.stream()
                 .min(Comparator.naturalOrder())
-                .get();
+                .orElse(0);
 
         System.out.println(result);
     }
