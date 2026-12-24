@@ -24,5 +24,6 @@ public class VolatileTask implements Runnable{
         Thread.sleep(2000);
 
         task.stop();
+        t1.join();
     }
 }

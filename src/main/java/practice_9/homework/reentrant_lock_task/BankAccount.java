@@ -1,14 +1,16 @@
 package practice_9.homework.reentrant_lock_task;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class BankAccount {
+    private static final AtomicInteger idGenerator = new AtomicInteger(0);
     private final int id;
     private int balance;
     private final ReentrantLock lock = new ReentrantLock();
 
-    public BankAccount(int id, int balance) {
-        this.id = id;
+    public BankAccount(int balance) {
+        this.id = idGenerator.incrementAndGet();
         this.balance = balance;
     }
 
@@ -17,6 +19,10 @@ public class BankAccount {
     }
 
     public void transfer(BankAccount target, int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Сумма перевода должна быть положительной");
+        }
+
         BankAccount first = this.id < target.id ? this : target;
         BankAccount second = this.id < target.id ? target : this;
 

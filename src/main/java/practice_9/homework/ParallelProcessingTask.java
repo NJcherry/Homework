@@ -1,5 +1,6 @@
 package practice_9.homework;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ParallelProcessingTask {
@@ -24,17 +25,35 @@ public class ParallelProcessingTask {
 
         ParallelProcessingTask processor = new ParallelProcessingTask();
 
-        Thread t1 = new Thread(() -> processor.processElements(numbers, 0, 3));
-        Thread t2 = new Thread(() -> processor.processElements(numbers, 3, 6));
-        Thread t3 = new Thread(() -> processor.processElements(numbers, 6, 9));
+        int threadCount = 3;
+        int elementsPerThread = numbers.size() / threadCount;
+        int remainder = numbers.size() % threadCount;
 
-        t1.start();
-        t2.start();
-        t3.start();
+        List<Thread> threads = new ArrayList<>();
 
-        t1.join();
-        t2.join();
-        t3.join();
+        int nextStart = 0;
+
+        for (int i = 0; i < threadCount; i++) {
+            int start = nextStart;
+            int end;
+            if (i < remainder) {
+                end = start + elementsPerThread + 1;
+            } else {
+                end = start + elementsPerThread;
+            }
+
+            Thread thread = new Thread(
+                    () -> processor.processElements(numbers, start, end));
+
+            threads.add(thread);
+            thread.start();
+
+            nextStart = end;
+        }
+
+        for (Thread thread : threads) {
+            thread.join();
+        }
 
         System.out.println("Обработано элементов: " + processor.count);
         System.out.println("Сумма элементов: " + processor.sum);
